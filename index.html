@@ -146,25 +146,21 @@ a{color:var(--lapis)}
 <section id="interest" hidden>
 <h2>Stay in touch</h2>
 <p class="lead">We hope to begin an English-language Orthodox community in East London, around Poplar and the Docklands.</p>
-<p>If you would like to hear when it begins, fill in this short form. It prepares an email for you to send. Nothing is saved on this page.</p>
+<p>If you would like to hear when it begins, leave your details below. Only the organisers will see them.</p>
 <form id="f" novalidate>
 <label>Your name<input id="nm" autocomplete="name" required></label>
+<label>Email or phone, so we can reply<input id="ct" autocomplete="email" required></label>
 <label>Area or postcode district<input id="ar" placeholder="e.g. E14, Canary Wharf"></label>
 <label>Where are you on the journey?<select id="st"><option>Just curious</option><option>Visiting Orthodox services</option><option>Would like to become a catechumen</option><option>Already Orthodox, would like an English-language parish</option></select></label>
 <label>Anything you would like to say (optional)<textarea id="ms"></textarea></label>
 <label class="check"><input type="checkbox" id="ok" required><span>I agree to be contacted about this community. My details will be used for nothing else and deleted if I ask.</span></label>
 <p id="err" class="note" role="alert" style="color:var(--red)"></p>
-<div class="btns"><button type="submit">Prepare my email</button></div>
+<div class="btns"><button type="submit" id="sb">Send</button></div>
 </form>
-<div id="done" hidden>
-<p style="margin-top:16px">Send this to <span class="mail">ostafe.m.alex@gmail.com</span></p>
-<div class="out" id="out"></div>
-<div class="btns" style="margin-top:12px"><a class="btn" id="mailto" href="#">Open in my email app</a><button type="button" class="ghost" id="cp">Copy the message</button></div>
-<p class="note" id="cpmsg"></p>
-</div>
+<div id="done" hidden><div class="card"><h3 style="margin-top:0">Thank you</h3><p style="margin:0">Your details have been received. We will be in touch when the community begins. God bless you.</p></div></div>
 </section>
 </main>
-<audio id="chant" loop preload="none"><source src="https://upload.wikimedia.org/wikipedia/commons/0/0b/Apolytikion_tis_Pentikostis_arranged_and_performed_by_David_W_Solomons.ogg" type="audio/ogg"><source src="https://upload.wikimedia.org/wikipedia/commons/transcoded/0/0b/Apolytikion_tis_Pentikostis_arranged_and_performed_by_David_W_Solomons.ogg/Apolytikion_tis_Pentikostis_arranged_and_performed_by_David_W_Solomons.ogg.mp3" type="audio/mpeg"></audio>
+<audio id="chant" loop preload="auto"><source src="https://upload.wikimedia.org/wikipedia/commons/transcoded/0/0b/Apolytikion_tis_Pentikostis_arranged_and_performed_by_David_W_Solomons.ogg/Apolytikion_tis_Pentikostis_arranged_and_performed_by_David_W_Solomons.ogg.mp3" type="audio/mpeg"><source src="https://upload.wikimedia.org/wikipedia/commons/0/0b/Apolytikion_tis_Pentikostis_arranged_and_performed_by_David_W_Solomons.ogg" type="audio/ogg"><source src="https://upload.wikimedia.org/wikipedia/commons/transcoded/0/0b/Apolytikion_tis_Pentikostis_arranged_and_performed_by_David_W_Solomons.ogg/Apolytikion_tis_Pentikostis_arranged_and_performed_by_David_W_Solomons.ogg.mp3" type="audio/mpeg"></audio>
 <button type="button" class="music" id="mus" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V5l11-2v13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="6" cy="18" r="3" fill="currentColor"/><circle cx="17" cy="16" r="3" fill="currentColor"/></svg><span id="muslbl">Play soft chant</span></button>
 <div class="help"><div><b>Struggling right now?</b> Samaritans <b>116 123</b> (free, 24/7) · Text <b>SHOUT</b> to <b>85258</b> · NHS <b>111</b>, mental health option · In danger: <b>999</b></div></div>
 <footer><div>An independent initiative by Orthodox Christians in East London. It is not an official parish or church publication. For teaching and guidance, always speak to an Orthodox priest.<br>Music: Apolytikion of Pentecost, Byzantine chant arranged and performed by David W. Solomons, <a href="https://commons.wikimedia.org/wiki/File:Apolytikion_tis_Pentikostis_arranged_and_performed_by_David_W_Solomons.ogg">via Wikimedia Commons</a>, licensed CC BY-SA 3.0.</div></footer>
@@ -175,23 +171,25 @@ const links=[...document.querySelectorAll('nav a')];
 const show=()=>{const id=(location.hash||'#welcome').slice(1);const t=secs.find(s=>s.id===id)||secs[0];secs.forEach(s=>s.hidden=s!==t);links.forEach(a=>{if(a.getAttribute('href')==='#'+t.id)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});};
 window.addEventListener('hashchange',()=>{show();window.scrollTo({top:document.querySelector('nav').offsetTop,behavior:'auto'})});
 show();
-const f=document.getElementById('f'),err=document.getElementById('err'),out=document.getElementById('out'),done=document.getElementById('done'),mail=document.getElementById('mailto');
-let text='';
-f.addEventListener('submit',e=>{e.preventDefault();const n=document.getElementById('nm').value.trim();if(!n){err.textContent='Please write your name.';return}if(!document.getElementById('ok').checked){err.textContent='Please tick the box to agree to be contacted.';return}err.textContent='';
-const a=document.getElementById('ar').value.trim(),s=document.getElementById('st').value,m=document.getElementById('ms').value.trim();
-text='Hello,\n\nI would like to hear about an English-language Orthodox community in East London.\n\nName: '+n+'\nArea: '+(a||'not given')+'\nWhere I am: '+s+(m?'\n\n'+m:'')+'\n\nI agree to be contacted about this community.\n';
-out.textContent=text;out.style.display='block';done.hidden=false;
-mail.href='mailto:ostafe.m.alex@gmail.com?subject='+encodeURIComponent('Orthodox East London: interest')+'&body='+encodeURIComponent(text);
-done.scrollIntoView({behavior:'smooth',block:'start'})});
-const au=document.getElementById('chant'),mb=document.getElementById('mus'),ml=document.getElementById('muslbl');au.volume=0.22;
+const FORM='https://docs.google.com/forms/d/e/1FAIpQLSfBz0LeWKIEGTKMSdOfnsFB1JxjHkaZWZ8s3MhEgIZW0Hd3ag/formResponse';
+const f=document.getElementById('f'),err=document.getElementById('err'),done=document.getElementById('done'),sb=document.getElementById('sb');
+const v=id=>document.getElementById(id).value.trim();
+f.addEventListener('submit',e=>{e.preventDefault();
+if(!v('nm')){err.textContent='Please write your name.';return}
+if(!v('ct')){err.textContent='Please leave an email or phone number so we can reply.';return}
+if(!document.getElementById('ok').checked){err.textContent='Please tick the box to agree to be contacted.';return}
+err.textContent='';sb.disabled=true;sb.textContent='Sending...';
+const d=new URLSearchParams();d.append('entry.818575766',v('nm'));d.append('entry.46655127',document.getElementById('st').value);d.append('entry.2131643514',v('ct'));d.append('entry.45304736',v('ar'));d.append('entry.2120314030',v('ms'));
+fetch(FORM,{method:'POST',mode:'no-cors',body:d}).then(()=>{f.hidden=true;done.hidden=false;done.scrollIntoView({behavior:'smooth',block:'start'})}).catch(()=>{err.textContent='Sorry, it did not send. Please check your connection and try again.';sb.disabled=false;sb.textContent='Send'})});
+const au=document.getElementById('chant'),mb=document.getElementById('mus'),ml=document.getElementById('muslbl');au.volume=0.45;
 let off=false;try{off=localStorage.getItem('oel-mute')==='1'}catch(x){}
 const setUI=()=>{const on=!au.paused;mb.setAttribute('aria-pressed',on?'true':'false');ml.textContent=on?'Pause chant':'Play soft chant'};
 const play=()=>{au.play().then(setUI).catch(setUI)};
 mb.addEventListener('click',e=>{e.stopPropagation();if(au.paused){off=false;try{localStorage.setItem('oel-mute','0')}catch(x){}play()}else{au.pause();off=true;try{localStorage.setItem('oel-mute','1')}catch(x){}setUI()}});
-const first=e=>{document.removeEventListener('pointerdown',first);document.removeEventListener('keydown',first);if(e.target.closest&&e.target.closest('#mus'))return;if(!off&&au.paused)play()};
-document.addEventListener('pointerdown',first);document.addEventListener('keydown',first);
+const evs=['click','touchend','keydown'];
+const first=e=>{if(e.target.closest&&e.target.closest('#mus')){evs.forEach(n=>document.removeEventListener(n,first,true));return}if(!off&&au.paused){au.play().then(()=>{setUI();evs.forEach(n=>document.removeEventListener(n,first,true))}).catch(setUI)}else evs.forEach(n=>document.removeEventListener(n,first,true))};
+evs.forEach(n=>document.addEventListener(n,first,true));
 au.addEventListener('pause',setUI);au.addEventListener('play',setUI);
-document.getElementById('cp').addEventListener('click',async()=>{const m=document.getElementById('cpmsg');try{await navigator.clipboard.writeText('To: ostafe.m.alex@gmail.com\nSubject: Orthodox East London: interest\n\n'+text);m.textContent='Copied. Paste it into a new email.'}catch(x){m.textContent='Copy is not available here. Please select the message above and copy it.'}});
 }
 </script>
 </body>
