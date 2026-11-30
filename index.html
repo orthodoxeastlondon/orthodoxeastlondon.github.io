@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Orthodox East London</title>
+<meta name="description" content="A gentle first guide to the Orthodox Christian faith in East London, Canary Wharf, Poplar and the Docklands: your first Liturgy, simple prayers, and how to begin. If you are struggling, help is here too.">
+<meta property="og:title" content="Orthodox East London: Come and see">
+<meta property="og:description" content="A quiet, ancient faith, open to everyone. A gentle guide for East London, Canary Wharf and the Docklands.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://orthodoxeastlondon.github.io/">
+<link rel="canonical" href="https://orthodoxeastlondon.github.io/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fbf8f1,#16130e);--ink:light-dark(#2b2620,#f1ead9);--soft:light-dark(#655b4f,#c9bfa9);--lapis:light-dark(#7a5d1c,#dcbd72);--red:light-dark(#8a3a33,#e8a89f);--gold:#c9a84f;--card:light-dark(#f4eddd,#211c15);--line:light-dark(#e6dcc6,#3a3226)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 'Source Sans 3',system-ui,sans-serif;overflow-x:clip}
+.hero{background:radial-gradient(ellipse at 70% 40%,light-dark(#fff7df,#3a2f1a) 0,light-dark(#f3e8cc,#1f1a12) 70%);color:var(--ink);position:relative;overflow:hidden;border-bottom:1px solid var(--line)}
+.hero-in{max-width:760px;margin:0 auto;padding:28px max(5vw,18px) 0;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;align-items:end}
+.hero h1{font-family:Cinzel,serif;font-weight:700;font-size:clamp(30px,6vw,46px);line-height:1.05;margin:0 0 8px;text-wrap:balance}
+.hero p{margin:0 0 6px;color:var(--soft)}
+.hero .verse{font-style:italic;color:var(--lapis);margin-bottom:26px}
+.hero svg{width:100%;height:auto;display:block}
+nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+nav .row{max-width:760px;margin:0 auto;display:flex;gap:6px;overflow-x:auto;padding:10px max(5vw,14px)}
+nav a{flex:none;text-decoration:none;color:var(--lapis);font-weight:600;padding:10px 16px;border:1px solid var(--line);border-radius:22px 22px 8px 8px;min-height:44px;display:flex;align-items:center}
+nav a[aria-current=page]{background:var(--card);color:var(--ink);border-color:var(--gold)}
+nav a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+main{max-width:760px;margin:0 auto;padding:26px max(5vw,18px) 40px}
+section[hidden]{display:none}
+h2{font-family:Cinzel,serif;font-weight:700;font-size:clamp(24px,4.4vw,32px);line-height:1.1;margin:0 0 12px;color:var(--lapis);text-wrap:balance}
+h3{font-size:19px;margin:22px 0 4px;color:var(--ink)}
+p{margin:0 0 12px;text-wrap:pretty}
+.lead{font-size:19px}
+.cap::first-letter{font-family:Cinzel,serif;color:var(--red);font-size:3.1em;float:left;line-height:.9;margin:6px 10px 0 0;font-weight:700}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin:14px 0}
+.steps{list-style:none;margin:16px 0;padding:0;counter-reset:s}
+.steps li{counter-increment:s;position:relative;padding:0 0 18px 58px;border-left:2px solid var(--line);margin-left:20px}
+.steps li:last-child{border-color:transparent}
+.steps li::before{content:counter(s);position:absolute;left:-21px;top:-2px;width:40px;height:40px;border-radius:50%;background:var(--card);border:1px solid var(--gold);color:var(--lapis);font-family:Cinzel,serif;font-weight:700;display:grid;place-items:center}
+.steps b{display:block;font-size:19px;margin-bottom:2px}
+.prayer{border-left:3px solid var(--gold);padding:4px 0 4px 16px;margin:10px 0 22px}
+.prayer h3{margin-top:0;font-family:Cinzel,serif;color:var(--red);font-size:18px}
+.prayer p{margin:0 0 6px}
+.amen{font-family:Cinzel,serif;color:var(--red);font-weight:700}
+ul.tips{padding-left:20px}ul.tips li{margin-bottom:8px}
+form{display:grid;gap:14px;margin-top:10px}
+label{font-weight:600;display:grid;gap:6px}
+input,select,textarea{font:inherit;font-size:16px;padding:11px 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);min-height:44px;width:100%}
+textarea{min-height:90px;resize:vertical}
+.check{display:flex;gap:10px;align-items:flex-start;font-weight:400}.check input{width:22px;min-height:22px;margin-top:3px;flex:none}
+.btns{display:flex;flex-wrap:wrap;gap:10px}
+button,.btn{font:inherit;font-weight:700;min-height:44px;padding:10px 18px;border-radius:10px;border:0;background:var(--lapis);color:var(--bg);cursor:pointer;text-decoration:none;display:inline-flex;align-items:center}
+button.ghost,.btn.ghost{background:transparent;color:var(--lapis);border:1px solid var(--lapis)}
+.out{display:none;white-space:pre-wrap;background:var(--card);border:1px dashed var(--lapis);border-radius:10px;padding:12px;font-size:15px}
+.note{font-size:14px;color:var(--soft)}
+.mail{font-weight:700;color:var(--lapis);overflow-wrap:anywhere}
+footer{border-top:1px solid var(--line);color:var(--soft);font-size:14px}
+footer div{max-width:760px;margin:0 auto;padding:18px max(5vw,18px) 80px}
+a{color:var(--lapis)}
+@media(max-width:600px){.hero-in{grid-template-columns:minmax(0,1fr)}.hero svg{max-width:340px;margin:0 auto}.hero .verse{margin-bottom:10px}}
+@media(prefers-reduced-motion:no-preference){.glow{animation:g 5s ease-in-out infinite alternate}@keyframes g{from{opacity:.6}to{opacity:1}}}
+.music{position:fixed;right:14px;bottom:14px;z-index:9;display:flex;gap:8px;align-items:center;background:var(--card);color:var(--ink);border:1px solid var(--gold);border-radius:24px;padding:8px 14px;min-height:44px;font-weight:600;font-size:15px;box-shadow:0 4px 18px rgba(60,40,10,.12)}
+.music svg{width:18px;height:18px}
+.help{background:var(--card);border-top:1px solid var(--gold);font-size:15px}.help div{max-width:760px;margin:0 auto;padding:12px max(5vw,18px)}
+.consol{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 20px;margin:18px 0}
+.consol blockquote{margin:10px 0 0;padding-left:14px;border-left:3px solid var(--gold);font-style:italic;color:var(--lapis)}
+</style>
+</head>
+<body>
+<header class="hero">
+<div class="hero-in">
+<div>
+<h1>Orthodox East London</h1>
+<p>A first guide for anyone curious about the Orthodox Christian faith, in plain English.</p>
+<p class="verse">“Come and see.” John 1:46</p>
+</div>
+<svg viewBox="0 0 360 240" role="img" aria-label="A hanging oil lamp glowing softly in front of a church">
+<defs><radialGradient id="halo" cx="0.5" cy="0.5" r="0.5"><stop offset="0" stop-color="#fff2c4" stop-opacity=".95"/><stop offset=".45" stop-color="#f6d98a" stop-opacity=".45"/><stop offset="1" stop-color="#f6d98a" stop-opacity="0"/></radialGradient><linearGradient id="gl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d9b45a"/><stop offset="1" stop-color="#9a7a2e"/></linearGradient></defs>
+<g fill="none" stroke="#c9a84f" stroke-width="1.6" opacity=".55"><path d="M70 236V150h220v86M70 150l110-40 110 40"/><path d="M150 112a30 30 0 0 1 60 0"/><path d="M180 82v-24M172 66h16M168 74h24"/><path d="M160 236v-40a20 20 0 0 1 40 0v40"/><path d="M100 236v-50M260 236v-50"/></g>
+<circle class="glow" cx="180" cy="150" r="78" fill="url(#halo)"/>
+<path d="M180 0v108" stroke="#9a7a2e" stroke-width="1.4"/><path d="M165 108h30" stroke="#9a7a2e" stroke-width="1.4"/><path d="M165 108l-5 10M195 108l5 10" stroke="#9a7a2e" stroke-width="1.4"/>
+<path d="M158 118h44l-6 30a16 10 0 0 1-32 0z" fill="url(#gl)"/>
+<path d="M164 122h32l-4 22a12 7 0 0 1-24 0z" fill="#a8302a" opacity=".85"/>
+<path class="glow" d="M180 112c-5 8-5 13 0 17 5-4 5-9 0-17z" fill="#ffd977"/>
+<path d="M180 150v12" stroke="#9a7a2e" stroke-width="1.4"/><circle cx="180" cy="164" r="2.5" fill="#9a7a2e"/>
+</svg>
+</div>
+</header>
+<nav aria-label="Sections"><div class="row">
+<a href="#welcome">Welcome</a><a href="#liturgy">My first Liturgy</a><a href="#prayers">Prayers</a><a href="#baptism">Steps to Baptism</a><a href="#interest">Stay in touch</a>
+</div></nav>
+<main>
+<section id="welcome">
+<h2>You are welcome here</h2>
+<p class="lead cap">Orthodox Christians belong to the Church of the Apostles, the same faith that was in Britain in the first centuries, when bishops from London and York travelled to the Council of Arles in 314.</p>
+<p>Many people in London are discovering it for the first time. Some found it online, some through a friend, some by walking into a service and staying. If that is you, this little guide is for you.</p>
+<div class="card"><h3 style="margin-top:0">What you will find here</h3>
+<p><a href="#liturgy">My first Liturgy</a>: what happens, and what to do.<br><a href="#prayers">Prayers</a>: the few prayers every Orthodox Christian knows.<br><a href="#baptism">Steps to Baptism</a>: how a person becomes Orthodox.<br><a href="#interest">Stay in touch</a>: hear about an English-language community in East London.</p></div>
+<div class="consol"><h3 style="margin-top:0">If you are carrying something heavy</h3>
+<p>Many people come to church carrying grief, worry or loneliness. You do not need answers, or the right words. You can stand quietly at the back, light a candle for someone you love, and simply be there. A priest will gladly listen. You can come as you are.</p>
+<blockquote>“Come unto me, all ye that labour and are heavy laden, and I will give you rest.” Matthew 11:28</blockquote>
+<p style="margin:14px 0 0"><b>If you are thinking about ending your life, or feel you cannot keep yourself safe, please reach out now.</b> You are not a burden, and you will not be wasting anyone’s time. Call Samaritans free on <b>116 123</b>, any time, day or night. If talking is too hard, text <b>SHOUT</b> to <b>85258</b>. For urgent mental health help call <b>111</b> and choose the mental health option. If your life is in danger, call <b>999</b>.</p></div>
+<p>Take your time. Nobody will rush you. The Church has been waiting for you for two thousand years.</p>
+</section>
+
+<section id="liturgy" hidden>
+<h2>My first Liturgy</h2>
+<p class="lead">The Divine Liturgy is the main Sunday service. It lasts about an hour and a half. You do not need to understand everything. Just come, stand, listen and pray.</p>
+<h3>Before you go</h3>
+<ul class="tips"><li>Arrive a little early, or quietly late: people come and go during the service.</li><li>Dress simply and modestly. Men take off their hats; many women cover their heads, but customs vary from parish to parish.</li><li>Switch off your phone. Photos are not taken during services.</li></ul>
+<h3>When you arrive</h3>
+<ul class="tips"><li>Many people light a candle and kiss the icons. You may do the same, or simply look and pray.</li><li>Most people stand. If you need to sit, sit: nobody minds.</li><li>Orthodox Christians make the sign of the cross with the thumb and first two fingers together, touching the forehead, chest, right shoulder, then left shoulder.</li></ul>
+<h3>During the service</h3>
+<ul class="tips"><li>Much of the Liturgy is sung. Listen to the words: they come from Scripture and the early Church.</li><li>Holy Communion is received by Orthodox Christians who have prepared with prayer, fasting and confession. If you are not Orthodox, please do not come forward for Communion. This is not a rejection: it is the Church keeping something holy.</li><li>At the end, everyone comes forward to kiss the cross. Visitors are often welcome to come too, and may be offered blessed bread. If you are unsure, ask.</li></ul>
+<h3>Afterwards</h3>
+<p>Stay for coffee if there is some. Say hello to the priest: call him “Father”. Tell him it is your first time. That is the best first step of all.</p>
+</section>
+
+<section id="prayers" hidden>
+<h2>Prayers</h2>
+<p class="lead">These are the prayers Orthodox Christians say every day. Start with one. Say it slowly, morning and evening.</p>
+<div class="prayer"><h3>The sign of the cross</h3><p>In the name of the Father, and of the Son, and of the Holy Spirit. <span class="amen">Amen.</span></p></div>
+<div class="prayer"><h3>The Jesus Prayer</h3><p>Lord Jesus Christ, Son of God, have mercy on me, a sinner.</p></div>
+<div class="prayer"><h3>Holy God</h3><p>Holy God, Holy Mighty, Holy Immortal, have mercy on us. (Three times)</p><p>Glory to the Father, and to the Son, and to the Holy Spirit, now and ever, and unto ages of ages. <span class="amen">Amen.</span></p></div>
+<div class="prayer"><h3>To the Holy Spirit</h3><p>O Heavenly King, Comforter, Spirit of Truth, everywhere present and filling all things, Treasury of good things and Giver of life: come and dwell in us, cleanse us from every stain, and save our souls, O Good One.</p></div>
+<div class="prayer"><h3>The Lord’s Prayer</h3><p>Our Father, who art in heaven, hallowed be Thy name. Thy kingdom come, Thy will be done, on earth as it is in heaven. Give us this day our daily bread; and forgive us our trespasses, as we forgive those who trespass against us; and lead us not into temptation, but deliver us from the evil one.</p><p>For Thine is the kingdom and the power and the glory, of the Father and of the Son and of the Holy Spirit, now and ever, and unto ages of ages. <span class="amen">Amen.</span></p></div>
+<div class="prayer"><h3>The Symbol of Faith (the Creed)</h3><p>I believe in one God, the Father Almighty, Maker of heaven and earth, and of all things visible and invisible.</p><p>And in one Lord Jesus Christ, the only-begotten Son of God, begotten of the Father before all ages; Light from Light, true God from true God, begotten, not made, of one essence with the Father, through whom all things were made; who for us men and for our salvation came down from heaven, and was incarnate of the Holy Spirit and the Virgin Mary, and became man. He was crucified for us under Pontius Pilate, and suffered, and was buried. And on the third day He rose again, according to the Scriptures, and ascended into heaven, and is seated at the right hand of the Father; and He will come again in glory to judge the living and the dead; and of His kingdom there will be no end.</p><p>And in the Holy Spirit, the Lord, the Giver of life, who proceeds from the Father; who together with the Father and the Son is worshipped and glorified; who spoke through the prophets. In one, holy, catholic and apostolic Church. I confess one baptism for the forgiveness of sins. I look for the resurrection of the dead, and the life of the age to come. <span class="amen">Amen.</span></p></div>
+<p class="note">Translations made from the Greek for this guide. Your parish may use slightly different words.</p>
+</section>
+
+<section id="baptism" hidden>
+<h2>Steps to Baptism</h2>
+<p class="lead">Becoming Orthodox is a journey, not a form to fill in. Every person is guided by a priest, under the care of the local bishop. These are the usual steps.</p>
+<ol class="steps">
+<li><b>Come and see</b>Go to the Divine Liturgy regularly. Watch, listen, pray. Let the Church become familiar.</li>
+<li><b>Speak to a priest</b>Tell him you are interested. He will become your guide, and he can hear your questions and your story.</li>
+<li><b>Learn the faith</b>The Archdiocese of Thyateira and Great Britain runs a free online course on Zoom, <i>Discover Orthodoxy</i>. To register your interest, email <span class="mail">discoverorthodoxygb@gmail.com</span>.</li>
+<li><b>Become a catechumen</b>When your priest thinks you are ready, he says a short prayer over you and you become a catechumen: someone preparing for Baptism.</li>
+<li><b>Baptism or Chrismation</b>After a time of learning, you are received into the Church, often around Pascha (Easter), with a godparent beside you. Whether this is by Baptism or by Chrismation is decided by the priest and the bishop.</li>
+<li><b>A life in the Church</b>Confession, Holy Communion, prayer, fasting and love for your neighbour. This is where the journey really begins.</li>
+</ol>
+<div class="card"><p style="margin:0">More about the Archdiocese: <a href="https://www.thyateira.org.uk">thyateira.org.uk</a></p></div>
+</section>
+
+<section id="interest" hidden>
+<h2>Stay in touch</h2>
+<p class="lead">We hope, with the blessing of the Archdiocese of Thyateira and Great Britain, to begin an English-language Orthodox community in East London, around Poplar and the Docklands.</p>
+<p>If you would like to hear when it begins, fill in this short form. It prepares an email for you to send. Nothing is saved on this page.</p>
+<form id="f" novalidate>
+<label>Your name<input id="nm" autocomplete="name" required></label>
+<label>Area or postcode district<input id="ar" placeholder="e.g. E14, Canary Wharf"></label>
+<label>Where are you on the journey?<select id="st"><option>Just curious</option><option>Visiting Orthodox services</option><option>Would like to become a catechumen</option><option>Already Orthodox, would like an English-language parish</option></select></label>
+<label>Anything you would like to say (optional)<textarea id="ms"></textarea></label>
+<label class="check"><input type="checkbox" id="ok" required><span>I agree to be contacted about this community. My details will be used for nothing else and deleted if I ask.</span></label>
+<p id="err" class="note" role="alert" style="color:var(--red)"></p>
+<div class="btns"><button type="submit">Prepare my email</button></div>
+</form>
+<div id="done" hidden>
+<p style="margin-top:16px">Send this to <span class="mail">ostafe.m.alex@gmail.com</span></p>
+<div class="out" id="out"></div>
+<div class="btns" style="margin-top:12px"><a class="btn" id="mailto" href="#">Open in my email app</a><button type="button" class="ghost" id="cp">Copy the message</button></div>
+<p class="note" id="cpmsg"></p>
+</div>
+</section>
+</main>
+<audio id="chant" loop preload="none"><source src="https://upload.wikimedia.org/wikipedia/commons/0/0b/Apolytikion_tis_Pentikostis_arranged_and_performed_by_David_W_Solomons.ogg" type="audio/ogg"><source src="https://upload.wikimedia.org/wikipedia/commons/transcoded/0/0b/Apolytikion_tis_Pentikostis_arranged_and_performed_by_David_W_Solomons.ogg/Apolytikion_tis_Pentikostis_arranged_and_performed_by_David_W_Solomons.ogg.mp3" type="audio/mpeg"></audio>
+<button type="button" class="music" id="mus" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V5l11-2v13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="6" cy="18" r="3" fill="currentColor"/><circle cx="17" cy="16" r="3" fill="currentColor"/></svg><span id="muslbl">Play soft chant</span></button>
+<div class="help"><div><b>Struggling right now?</b> Samaritans <b>116 123</b> (free, 24/7) · Text <b>SHOUT</b> to <b>85258</b> · NHS <b>111</b>, mental health option · In danger: <b>999</b></div></div>
+<footer><div>An independent lay initiative by Marius Alexandru Ostafe, London. It is not an official publication of the Archdiocese of Thyateira and Great Britain. For teaching and guidance, always speak to an Orthodox priest.<br>Music: Apolytikion of Pentecost, Byzantine chant arranged and performed by David W. Solomons, <a href="https://commons.wikimedia.org/wiki/File:Apolytikion_tis_Pentikostis_arranged_and_performed_by_David_W_Solomons.ogg">via Wikimedia Commons</a>, licensed CC BY-SA 3.0.</div></footer>
+<script>
+{
+const secs=[...document.querySelectorAll('main section')];
+const links=[...document.querySelectorAll('nav a')];
+const show=()=>{const id=(location.hash||'#welcome').slice(1);const t=secs.find(s=>s.id===id)||secs[0];secs.forEach(s=>s.hidden=s!==t);links.forEach(a=>{if(a.getAttribute('href')==='#'+t.id)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});};
+window.addEventListener('hashchange',()=>{show();window.scrollTo({top:document.querySelector('nav').offsetTop,behavior:'auto'})});
+show();
+const f=document.getElementById('f'),err=document.getElementById('err'),out=document.getElementById('out'),done=document.getElementById('done'),mail=document.getElementById('mailto');
+let text='';
+f.addEventListener('submit',e=>{e.preventDefault();const n=document.getElementById('nm').value.trim();if(!n){err.textContent='Please write your name.';return}if(!document.getElementById('ok').checked){err.textContent='Please tick the box to agree to be contacted.';return}err.textContent='';
+const a=document.getElementById('ar').value.trim(),s=document.getElementById('st').value,m=document.getElementById('ms').value.trim();
+text='Hello,\n\nI would like to hear about an English-language Orthodox community in East London.\n\nName: '+n+'\nArea: '+(a||'not given')+'\nWhere I am: '+s+(m?'\n\n'+m:'')+'\n\nI agree to be contacted about this community.\n';
+out.textContent=text;out.style.display='block';done.hidden=false;
+mail.href='mailto:ostafe.m.alex@gmail.com?subject='+encodeURIComponent('Orthodox East London: interest')+'&body='+encodeURIComponent(text);
+done.scrollIntoView({behavior:'smooth',block:'start'})});
+const au=document.getElementById('chant'),mb=document.getElementById('mus'),ml=document.getElementById('muslbl');au.volume=0.22;
+let off=false;try{off=localStorage.getItem('oel-mute')==='1'}catch(x){}
+const setUI=()=>{const on=!au.paused;mb.setAttribute('aria-pressed',on?'true':'false');ml.textContent=on?'Pause chant':'Play soft chant'};
+const play=()=>{au.play().then(setUI).catch(setUI)};
+mb.addEventListener('click',e=>{e.stopPropagation();if(au.paused){off=false;try{localStorage.setItem('oel-mute','0')}catch(x){}play()}else{au.pause();off=true;try{localStorage.setItem('oel-mute','1')}catch(x){}setUI()}});
+const first=e=>{document.removeEventListener('pointerdown',first);document.removeEventListener('keydown',first);if(e.target.closest&&e.target.closest('#mus'))return;if(!off&&au.paused)play()};
+document.addEventListener('pointerdown',first);document.addEventListener('keydown',first);
+au.addEventListener('pause',setUI);au.addEventListener('play',setUI);
+document.getElementById('cp').addEventListener('click',async()=>{const m=document.getElementById('cpmsg');try{await navigator.clipboard.writeText('To: ostafe.m.alex@gmail.com\nSubject: Orthodox East London: interest\n\n'+text);m.textContent='Copied. Paste it into a new email.'}catch(x){m.textContent='Copy is not available here. Please select the message above and copy it.'}});
+}
+</script>
+</body>
+</html>
